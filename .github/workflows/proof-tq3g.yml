@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-slim
     timeout-minutes: 3
     steps:
-      - run: sleep 25
+      - run: sleep 15 && test "${{ github.event.action }}" = reopened
   gate:
     name: Gate
     needs: [work]
