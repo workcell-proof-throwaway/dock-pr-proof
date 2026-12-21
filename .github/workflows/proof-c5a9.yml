@@ -1,8 +1,8 @@
-# Proof pm-c5a9: a base-branch change under .github/workflows. Manual trigger only, so it never runs by itself.
+# Proof pm-vbsf: a base-branch change under .github/workflows. Manual trigger only, so it never runs by itself.
 name: proof-c5a9
 on: workflow_dispatch
 jobs:
   noop:
     runs-on: ubuntu-latest
     steps:
-      - run: echo noop, second version
+      - run: echo noop, third version (pm-vbsf, before round 2)
