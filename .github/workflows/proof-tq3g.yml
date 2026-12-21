@@ -1,0 +1,23 @@
+# Proof pm-tq3g: how many CI runs one push and one PR update start. Only for PRs into proof-tq3g-* bases.
+name: proof-tq3g
+on:
+  pull_request:
+    branches: ["proof-tq3g-*"]
+concurrency:
+  group: proof-tq3g-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  work:
+    name: Work
+    runs-on: ubuntu-slim
+    timeout-minutes: 3
+    steps:
+      - run: sleep 25
+  gate:
+    name: Gate
+    needs: [work]
+    if: ${{ always() }}
+    runs-on: ubuntu-slim
+    timeout-minutes: 3
+    steps:
+      - run: test "${{ needs.work.result }}" = success
